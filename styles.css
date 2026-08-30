@@ -700,8 +700,10 @@ h1, h2, h3, h4 {
 .cafe-card.reveal { transition-delay: calc(var(--i, 0) * 0.08s); }
 
 /* ============================================
-   RESPONSIVE
+   RESPONSIVE — Mobile-first optimizations
    ============================================ */
+
+/* Tablet & below */
 @media (max-width: 900px) {
   .tostada-item {
     grid-template-columns: 1fr;
@@ -721,28 +723,327 @@ h1, h2, h3, h4 {
   }
 }
 
+/* Mobile */
 @media (max-width: 600px) {
-  .menu-section {
-    padding: 3.5rem 1rem;
+  /* --- Hero: más compacto en móvil --- */
+  .hero {
+    min-height: 75vh;
+    min-height: 75dvh;
+    padding: 1.5rem 1rem;
   }
+
+  .hero-logo {
+    width: min(260px, 65vw);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-tagline {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-divider {
+    width: 40px;
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+    max-width: 280px;
+  }
+
+  .scroll-indicator {
+    bottom: 1.2rem;
+    font-size: 0.6rem;
+  }
+
+  .scroll-arrow {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* --- Nav: compacta y scrollable --- */
+  .nav-sticky {
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  .nav-container {
+    gap: 0.25rem;
+    padding: 0 0.5rem;
+    justify-content: flex-start;
+  }
+
+  .nav-link {
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    padding: 0.85rem 0.75rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* --- Secciones: menos padding --- */
+  .menu-section {
+    padding: 2.5rem 0.85rem;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-line {
+    width: 35px;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-desc {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    padding: 0 0.5rem;
+  }
+
+  /* --- Cafés: grid 2 columnas compacto --- */
   .cafes-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    gap: 0.75rem;
   }
+
+  .cafe-card {
+    border-radius: 10px;
+  }
+
+  .cafe-card-img .placeholder-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cafe-card-img .placeholder-icon span {
+    font-size: 0.55rem;
+    letter-spacing: 1.5px;
+  }
+
+  .cafe-card-body {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .cafe-card-name {
+    font-size: 0.88rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .cafe-card-detail {
+    font-size: 0.7rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .cafe-card-price {
+    font-size: 0.85rem;
+  }
+
+  /* --- Tostadas: stack vertical compacto --- */
+  .tostadas-list {
+    gap: 2.5rem;
+  }
+
+  .tostada-img-wrap {
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+  }
+
+  .tostada-img-wrap .placeholder-toast svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .tostada-img-wrap .placeholder-toast span {
+    font-size: 0.6rem;
+  }
+
+  .tostada-info {
+    padding: 0.25rem 0;
+  }
+
+  .tostada-name {
+    font-size: 1.2rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .tostada-name-line {
+    width: 28px;
+    margin-bottom: 0.6rem;
+  }
+
+  .tostada-desc {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    margin-bottom: 0.85rem;
+  }
+
+  .tostada-ingredients {
+    gap: 0.3rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .tostada-tag {
+    font-size: 0.62rem;
+    padding: 0.25rem 0.55rem;
+  }
+
+  .tostada-price {
+    font-size: 1.1rem;
+  }
+
+  /* --- Desayunos: cards compactas --- */
   .desayunos-grid {
     grid-template-columns: 1fr;
+    gap: 0.6rem;
   }
-  .nav-link {
+
+  .desayuno-card {
+    padding: 0.9rem;
+    gap: 0.85rem;
+    border-radius: 10px;
+  }
+
+  .desayuno-icon-wrap {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    font-size: 1.3rem;
+    border-radius: 8px;
+  }
+
+  .desayuno-name {
+    font-size: 0.92rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .desayuno-desc {
+    font-size: 0.75rem;
+    line-height: 1.45;
+    margin-bottom: 0.25rem;
+  }
+
+  .desayuno-price {
+    font-size: 0.85rem;
+  }
+
+  /* --- Separador más compacto --- */
+  .section-separator {
+    padding: 0.5rem 0;
+  }
+
+  .section-separator .sep-line {
+    width: 40px;
+  }
+
+  .section-separator .sep-icon {
+    font-size: 0.8rem;
+  }
+
+  /* --- Footer: compacto --- */
+  .footer {
+    padding: 2.5rem 1rem 1.5rem;
+  }
+
+  .footer-logo {
+    width: 110px;
+    margin-bottom: 1rem;
+  }
+
+  .footer-social {
+    margin-bottom: 1rem;
+  }
+
+  .footer-social a {
+    font-size: 0.7rem;
+    padding: 0.5rem 1.2rem;
+    min-height: 44px;
+  }
+
+  .footer-info {
     font-size: 0.72rem;
-    padding: 1rem 0.8rem;
+    margin-bottom: 1.2rem;
   }
-  .hero-logo {
-    width: min(280px, 70vw);
+
+  .footer-bottom {
+    padding-top: 1rem;
+    font-size: 0.65rem;
+  }
+
+  /* --- Animaciones más sutiles en móvil --- */
+  .reveal {
+    transform: translateY(16px);
+  }
+
+  .reveal.from-left,
+  .reveal.from-right {
+    transform: translateY(16px);
+  }
+
+  .cafe-card:hover {
+    transform: none;
+    box-shadow: var(--sombra-card);
+  }
+
+  .desayuno-card:hover {
+    transform: none;
   }
 }
 
+/* Teléfonos muy pequeños */
 @media (max-width: 380px) {
+  .hero {
+    min-height: 65vh;
+    min-height: 65dvh;
+  }
+
+  .hero-logo {
+    width: min(200px, 60vw);
+  }
+
+  .hero-tagline {
+    font-size: 0.6rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.8rem;
+  }
+
   .cafes-grid {
-    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .cafe-card-body {
+    padding: 0.6rem 0.4rem;
+  }
+
+  .cafe-card-name {
+    font-size: 0.78rem;
+  }
+
+  .cafe-card-detail {
+    font-size: 0.65rem;
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+  }
+
+  .nav-link {
+    font-size: 0.62rem;
+    padding: 0.75rem 0.6rem;
   }
 }

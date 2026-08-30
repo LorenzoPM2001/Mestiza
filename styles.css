@@ -1,0 +1,748 @@
+/* ============================================
+   MESTIZA CAFÉ GOURMET — Design System
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+/* --- Variables --- */
+:root {
+  --verde-profundo: #1B4332;
+  --verde-medio: #2D6A4F;
+  --verde-claro: #40916C;
+  --verde-suave: #52B788;
+  --dorado: #C4A35A;
+  --dorado-claro: #D4B96A;
+  --dorado-bg: rgba(196, 163, 90, 0.08);
+  --blanco: #FAF8F5;
+  --blanco-puro: #FFFFFF;
+  --texto: #2C2C2C;
+  --texto-suave: #6B6B6B;
+  --texto-claro: #999999;
+  --sombra-sm: 0 2px 8px rgba(27, 67, 50, 0.06);
+  --sombra-md: 0 4px 20px rgba(27, 67, 50, 0.10);
+  --sombra-lg: 0 8px 40px rgba(27, 67, 50, 0.14);
+  --sombra-card: 0 2px 12px rgba(27, 67, 50, 0.07);
+  --radio-sm: 8px;
+  --radio-md: 12px;
+  --radio-lg: 20px;
+  --transicion: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--texto);
+  background-color: var(--blanco);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul { list-style: none; }
+
+/* --- Typography --- */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* --- Preloader --- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--verde-profundo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-logo {
+  width: 120px;
+  animation: preloaderPulse 1.5s ease-in-out infinite;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 40%, transparent 72%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 40%, transparent 72%);
+}
+
+@keyframes preloaderPulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(160deg, #163728 0%, var(--verde-profundo) 40%, var(--verde-medio) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+/* Textura decorativa sutil */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(196, 163, 90, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(82, 183, 136, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-logo {
+  width: min(420px, 75vw);
+  margin: 0 auto 2rem;
+  animation: heroFadeIn 1.2s ease-out both;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 40%, transparent 72%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 40%, transparent 72%);
+}
+
+.hero-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  font-weight: 300;
+  color: rgba(250, 248, 245, 0.7);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  animation: heroFadeIn 1.2s ease-out 0.3s both;
+}
+
+.hero-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--dorado);
+  margin: 0 auto 1.5rem;
+  animation: heroFadeIn 1.2s ease-out 0.5s both;
+}
+
+.hero-subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--blanco);
+  font-weight: 400;
+  font-style: italic;
+  opacity: 0.85;
+  max-width: 500px;
+  margin: 0 auto;
+  animation: heroFadeIn 1.2s ease-out 0.6s both;
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(250, 248, 245, 0.4);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: heroFadeIn 1.2s ease-out 1s both;
+  cursor: pointer;
+  transition: color var(--transicion);
+}
+
+.scroll-indicator:hover {
+  color: var(--dorado);
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(6px); }
+}
+
+/* ============================================
+   STICKY NAV
+   ============================================ */
+.nav-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(27, 67, 50, 0.06);
+  transition: box-shadow var(--transicion);
+}
+
+.nav-sticky.scrolled {
+  box-shadow: var(--sombra-md);
+}
+
+.nav-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-container::-webkit-scrollbar { display: none; }
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  padding: 1.1rem 1.2rem;
+  position: relative;
+  white-space: nowrap;
+  transition: color var(--transicion);
+  cursor: pointer;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--dorado);
+  transition: width var(--transicion);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--verde-profundo);
+}
+
+.nav-link.active::after {
+  width: 60%;
+}
+
+/* ============================================
+   SECTIONS — General
+   ============================================ */
+.menu-section {
+  padding: 5rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: var(--verde-profundo);
+  margin-bottom: 1rem;
+}
+
+.section-line {
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+  margin: 0 auto 1rem;
+}
+
+.section-desc {
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Separador entre secciones */
+.section-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.section-separator .sep-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dorado-claro), transparent);
+}
+
+.section-separator .sep-icon {
+  color: var(--dorado);
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+/* ============================================
+   CAFÉS — Grid de cuadrados
+   ============================================ */
+.cafes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.cafe-card {
+  background: var(--blanco-puro);
+  border-radius: var(--radio-md);
+  overflow: hidden;
+  border: 1px solid rgba(27, 67, 50, 0.06);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+  cursor: default;
+}
+
+.cafe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-lg);
+}
+
+.cafe-card-img {
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(145deg, #e8f0ec, #f5f0e8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cafe-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Placeholder icon when no image */
+.cafe-card-img .placeholder-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--verde-claro);
+  opacity: 0.5;
+}
+
+.cafe-card-img .placeholder-icon svg {
+  width: 48px;
+  height: 48px;
+}
+
+.cafe-card-img .placeholder-icon span {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.cafe-card-body {
+  padding: 1.2rem;
+  text-align: center;
+}
+
+.cafe-card-name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--verde-profundo);
+  margin-bottom: 0.3rem;
+}
+
+.cafe-card-detail {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  margin-bottom: 0.6rem;
+  line-height: 1.5;
+}
+
+.cafe-card-price {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--dorado);
+  font-weight: 600;
+}
+
+/* ============================================
+   TOSTADAS — Layout alternado
+   ============================================ */
+.tostadas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.tostada-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.tostada-item.reverse {
+  direction: rtl;
+}
+
+.tostada-item.reverse > * {
+  direction: ltr;
+}
+
+.tostada-img-wrap {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radio-lg);
+  overflow: hidden;
+  background: linear-gradient(145deg, #e8f0ec, #f5f0e8);
+  position: relative;
+  box-shadow: var(--sombra-md);
+}
+
+.tostada-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tostada-img-wrap .placeholder-toast {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--verde-claro);
+  opacity: 0.45;
+}
+
+.tostada-img-wrap .placeholder-toast svg {
+  width: 56px;
+  height: 56px;
+}
+
+.tostada-img-wrap .placeholder-toast span {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.tostada-info {
+  padding: 1rem 0;
+}
+
+.tostada-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  color: var(--verde-profundo);
+  margin-bottom: 0.5rem;
+}
+
+.tostada-name-line {
+  width: 35px;
+  height: 2px;
+  background: var(--dorado);
+  margin-bottom: 1rem;
+}
+
+.tostada-desc {
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+}
+
+.tostada-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.tostada-tag {
+  font-size: 0.7rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--dorado-bg);
+  color: var(--dorado);
+  border-radius: 50px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.tostada-price {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--dorado);
+  font-weight: 600;
+}
+
+/* ============================================
+   DESAYUNOS
+   ============================================ */
+.desayunos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.desayuno-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--blanco-puro);
+  border-radius: var(--radio-md);
+  padding: 1.25rem;
+  border: 1px solid rgba(27, 67, 50, 0.06);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.desayuno-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-md);
+}
+
+.desayuno-icon-wrap {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: var(--radio-sm);
+  background: linear-gradient(145deg, rgba(27, 67, 50, 0.04), rgba(196, 163, 90, 0.06));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.desayuno-info {
+  flex: 1;
+}
+
+.desayuno-name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--verde-profundo);
+  margin-bottom: 0.25rem;
+}
+
+.desayuno-desc {
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+  line-height: 1.5;
+  margin-bottom: 0.4rem;
+}
+
+.desayuno-price {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--dorado);
+  font-weight: 600;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background: linear-gradient(160deg, #163728 0%, var(--verde-profundo) 100%);
+  color: var(--blanco);
+  text-align: center;
+  padding: 4rem 1.5rem 2rem;
+}
+
+.footer-logo {
+  width: 160px;
+  margin: 0 auto 1.5rem;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 40%, transparent 72%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 40%, transparent 72%);
+}
+
+.footer-social {
+  margin-bottom: 1.5rem;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  border: 1px solid rgba(250, 248, 245, 0.2);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(250, 248, 245, 0.7);
+  transition: all var(--transicion);
+}
+
+.footer-social a:hover {
+  border-color: var(--dorado);
+  color: var(--dorado);
+}
+
+.footer-social a svg {
+  width: 18px;
+  height: 18px;
+}
+
+.footer-info {
+  font-size: 0.82rem;
+  color: rgba(250, 248, 245, 0.4);
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(250, 248, 245, 0.08);
+  padding-top: 1.5rem;
+  font-size: 0.72rem;
+  color: rgba(250, 248, 245, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.footer-bottom span {
+  color: var(--dorado);
+}
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.from-left {
+  transform: translateX(-40px);
+}
+
+.reveal.from-right {
+  transform: translateX(40px);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Staggered card animations */
+.cafe-card.reveal { transition-delay: calc(var(--i, 0) * 0.08s); }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .tostada-item {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .tostada-item.reverse {
+    direction: ltr;
+  }
+  .tostada-info {
+    text-align: center;
+  }
+  .tostada-name-line {
+    margin: 0 auto 1rem;
+  }
+  .tostada-ingredients {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-section {
+    padding: 3.5rem 1rem;
+  }
+  .cafes-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .desayunos-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-link {
+    font-size: 0.72rem;
+    padding: 1rem 0.8rem;
+  }
+  .hero-logo {
+    width: min(280px, 70vw);
+  }
+}
+
+@media (max-width: 380px) {
+  .cafes-grid {
+    grid-template-columns: 1fr;
+  }
+}

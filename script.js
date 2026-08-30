@@ -1,0 +1,82 @@
+/* ============================================
+   MESTIZA CAFÉ GOURMET — Script
+   ============================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  // --- Preloader ---
+  const preloader = document.getElementById('preloader');
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      preloader.classList.add('hidden');
+    }, 800);
+  });
+  // Fallback in case load already fired
+  if (document.readyState === 'complete') {
+    setTimeout(() => preloader.classList.add('hidden'), 800);
+  }
+
+  // --- Scroll Reveal (Intersection Observer) ---
+  const revealElements = document.querySelectorAll('.reveal');
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // --- Sticky Nav — Active link on scroll ---
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('.menu-section');
+  const navSticky = document.getElementById('navSticky');
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.dataset.section === id);
+        });
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '-60px 0px -50% 0px'
+  });
+
+  sections.forEach(sec => navObserver.observe(sec));
+
+  // --- Nav shadow on scroll ---
+  let lastScrollY = 0;
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    if (scrollY > 100) {
+      navSticky.classList.add('scrolled');
+    } else {
+      navSticky.classList.remove('scrolled');
+    }
+    lastScrollY = scrollY;
+  }, { passive: true });
+
+  // --- Smooth scroll for nav links ---
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href').slice(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        const navHeight = navSticky.offsetHeight;
+        const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight - 10;
+        window.scrollTo({ top: targetPos, behavior: 'smooth' });
+      }
+    });
+  });
+});

@@ -7,7 +7,7 @@
   <meta name="description"
     content="Mestiza Café Gourmet — Menú de café de especialidad, tostadas artesanales y desayunos clásicos.">
   <title>Mestiza · Café Gourmet — Menú</title>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=14">
   <link rel="icon" type="image/png" href="img/LOGO PNG.png">
 </head>
 
@@ -238,6 +238,11 @@
         </div>
       </div>
     </div>
+
+    <!-- Opciones de Leche -->
+    <div class="extras-container reveal">
+      <button class="extras-toggle" onclick="openModal('modal-leches')">Ver tipos de leches</button>
+    </div>
   </section>
 
   <!-- Separador -->
@@ -260,26 +265,16 @@
       <!-- Tostada 1 — Imagen izquierda -->
       <div class="tostada-item reveal">
         <div class="tostada-img-wrap">
-          <div class="placeholder-toast">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M4 11V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v3" />
-              <rect x="2" y="11" width="20" height="4" rx="2" />
-              <path d="M6 15v2" />
-              <path d="M18 15v2" />
-            </svg>
-            <span>Foto próximamente</span>
-          </div>
+          <img src="img/aguacate-jamon-huevo.jpeg" alt="Tostada Aguacate, Jamón y Huevo" style="width:100%; height:100%; object-fit:cover;">
         </div>
         <div class="tostada-info">
-          <h3 class="tostada-name">Tostada Mestiza</h3>
+          <h3 class="tostada-name">Aguacate, Jamón y Huevo</h3>
           <div class="tostada-name-line"></div>
-          <p class="tostada-desc">Nuestra tostada insignia. Pan de masa madre artesanal con una combinación que define
-            la esencia de Mestiza.</p>
+          <p class="tostada-desc">Base cremosa de aguacate fresco, lonchas de jamón ibérico y un huevo poché perfecto encima.</p>
           <div class="tostada-ingredients">
-            <span class="tostada-tag">Masa Madre</span>
-            <span class="tostada-tag">Ingredientes frescos</span>
-            <span class="tostada-tag">De temporada</span>
+            <span class="tostada-tag">Aguacate</span>
+            <span class="tostada-tag">Jamón Ibérico</span>
+            <span class="tostada-tag">Huevo Poché</span>
           </div>
           <p class="tostada-price">—</p>
         </div>
@@ -288,27 +283,15 @@
       <!-- Tostada 2 — Imagen derecha (reverse) -->
       <div class="tostada-item reverse reveal">
         <div class="tostada-img-wrap">
-          <div class="placeholder-toast">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M4 11V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v3" />
-              <rect x="2" y="11" width="20" height="4" rx="2" />
-              <path d="M6 15v2" />
-              <path d="M18 15v2" />
-            </svg>
-            <span>Foto próximamente</span>
-          </div>
+          <img src="img/aguacate-jamon.jpeg" alt="Tostada Aguacate y Jamón" style="width:100%; height:100%; object-fit:cover;">
         </div>
         <div class="tostada-info">
-          <h3 class="tostada-name">Aguacate & Huevo</h3>
+          <h3 class="tostada-name">Aguacate y Jamón</h3>
           <div class="tostada-name-line"></div>
-          <p class="tostada-desc">Cremoso aguacate sobre pan tostado con huevo poché, semillas y un toque de aceite de
-            oliva virgen extra.</p>
+          <p class="tostada-desc">Tostada clásica con nuestro mejor aguacate machacado y jamón ibérico curado.</p>
           <div class="tostada-ingredients">
             <span class="tostada-tag">Aguacate</span>
-            <span class="tostada-tag">Huevo Poché</span>
-            <span class="tostada-tag">Semillas</span>
-            <span class="tostada-tag">AOVE</span>
+            <span class="tostada-tag">Jamón Ibérico</span>
           </div>
           <p class="tostada-price">—</p>
         </div>
@@ -317,27 +300,16 @@
       <!-- Tostada 3 — Imagen izquierda -->
       <div class="tostada-item reveal">
         <div class="tostada-img-wrap">
-          <div class="placeholder-toast">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M4 11V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v3" />
-              <rect x="2" y="11" width="20" height="4" rx="2" />
-              <path d="M6 15v2" />
-              <path d="M18 15v2" />
-            </svg>
-            <span>Foto próximamente</span>
-          </div>
+          <img src="img/atun.jpeg" alt="Tostada Atún y Mayonesa Ligera" style="width:100%; height:100%; object-fit:cover;">
         </div>
         <div class="tostada-info">
-          <h3 class="tostada-name">Salmón & Queso Crema</h3>
+          <h3 class="tostada-name">Atún y Mayonesa Ligera</h3>
           <div class="tostada-name-line"></div>
-          <p class="tostada-desc">Salmón ahumado noruego sobre queso crema batido, alcaparras, eneldo fresco y ralladura
-            de limón.</p>
+          <p class="tostada-desc">Deliciosa mezcla de atún con mayonesa suave, cebolla morada crujiente y brotes frescos.</p>
           <div class="tostada-ingredients">
-            <span class="tostada-tag">Salmón Ahumado</span>
-            <span class="tostada-tag">Queso Crema</span>
-            <span class="tostada-tag">Alcaparras</span>
-            <span class="tostada-tag">Eneldo</span>
+            <span class="tostada-tag">Atún</span>
+            <span class="tostada-tag">Mayonesa</span>
+            <span class="tostada-tag">Cebolla Morada</span>
           </div>
           <p class="tostada-price">—</p>
         </div>
@@ -346,31 +318,60 @@
       <!-- Tostada 4 — Imagen derecha (reverse) -->
       <div class="tostada-item reverse reveal">
         <div class="tostada-img-wrap">
-          <div class="placeholder-toast">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M4 11V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v3" />
-              <rect x="2" y="11" width="20" height="4" rx="2" />
-              <path d="M6 15v2" />
-              <path d="M18 15v2" />
-            </svg>
-            <span>Foto próximamente</span>
-          </div>
+          <img src="img/hummus.jpeg" alt="Tostada Hummus Casero" style="width:100%; height:100%; object-fit:cover;">
         </div>
         <div class="tostada-info">
-          <h3 class="tostada-name">Ricotta & Frutos Rojos</h3>
+          <h3 class="tostada-name">Hummus Casero y Semillas</h3>
           <div class="tostada-name-line"></div>
-          <p class="tostada-desc">Ricotta fresca batida con miel natural, frutos rojos de temporada y un toque de menta
-            sobre pan de centeno.</p>
+          <p class="tostada-desc">Hummus de garbanzo artesanal con pimentón dulce, un chorrito de AOVE y mix de semillas.</p>
           <div class="tostada-ingredients">
-            <span class="tostada-tag">Ricotta</span>
-            <span class="tostada-tag">Miel Natural</span>
-            <span class="tostada-tag">Frutos Rojos</span>
-            <span class="tostada-tag">Pan de Centeno</span>
+            <span class="tostada-tag">Hummus</span>
+            <span class="tostada-tag">AOVE</span>
+            <span class="tostada-tag">Semillas</span>
           </div>
           <p class="tostada-price">—</p>
         </div>
       </div>
+
+      <!-- Tostada 5 — Imagen izquierda -->
+      <div class="tostada-item reveal">
+        <div class="tostada-img-wrap">
+          <img src="img/salmon.jpeg" alt="Tostada Salmón Ahumado" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div class="tostada-info">
+          <h3 class="tostada-name">Salmón Ahumado</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">Salmón noruego ahumado sobre una fina capa de queso crema batido y un toque de eneldo.</p>
+          <div class="tostada-ingredients">
+            <span class="tostada-tag">Salmón Ahumado</span>
+            <span class="tostada-tag">Queso Crema</span>
+            <span class="tostada-tag">Eneldo</span>
+          </div>
+          <p class="tostada-price">—</p>
+        </div>
+      </div>
+
+      <!-- Tostada 6 — Imagen derecha (reverse) -->
+      <div class="tostada-item reverse reveal">
+        <div class="tostada-img-wrap">
+          <img src="img/tomate-jamon.jpeg" alt="Tostada Clásica Tomate y Jamón" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div class="tostada-info">
+          <h3 class="tostada-name">Clásica Tomate y Jamón</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">La más tradicional. Tomate rallado natural y jamón ibérico sobre pan de masa madre.</p>
+          <div class="tostada-ingredients">
+            <span class="tostada-tag">Tomate Natural</span>
+            <span class="tostada-tag">Jamón Ibérico</span>
+          </div>
+          <p class="tostada-price">—</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tipos de Panes -->
+    <div class="extras-container reveal">
+      <button class="extras-toggle" onclick="openModal('modal-panes')">Ver tipos de panes</button>
     </div>
   </section>
 
@@ -510,7 +511,7 @@
 
       <!-- Desayuno 3 -->
       <div class="desayuno-card reveal">
-        <div class="desayuno-icon-wrap">🥣</div>
+        <div class="desayuno-icon-wrap"><img src="img/bowl.jpeg" alt="Açaí Bowl"></div>
         <div class="desayuno-info">
           <h3 class="desayuno-name">Açaí Bowl</h3>
           <p class="desayuno-desc">Bowl de açaí con granola casera, plátano, frutos rojos y miel.</p>
@@ -575,7 +576,55 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- ============ MODALS ============ -->
+  <!-- Modal Leches -->
+  <div class="modal-overlay" id="modal-leches" onclick="closeModal(event, 'modal-leches')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal(event, 'modal-leches', true)">×</button>
+      <div class="modal-img-wrap">
+        <div class="placeholder-icon" style="color:var(--verde-claro); display:flex; justify-content:center; align-items:center; height:100%;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:48px; height:48px;">
+            <path d="M8 2h8M9 2v20M15 2v20M9 22h6"/>
+            <path d="M5 10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/>
+          </svg>
+        </div>
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-title">Nuestras Leches y Bebidas</h3>
+        <p class="modal-desc">Personaliza tu café con nuestra selección de leches y bebidas vegetales de primera calidad.</p>
+        <ul class="modal-list">
+          <li>Leche Entera Fresca</li>
+          <li>Leche Sin Lactosa</li>
+          <li>Bebida de Avena</li>
+          <li>Bebida de Soja</li>
+          <li>Bebida de Almendra</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Panes -->
+  <div class="modal-overlay" id="modal-panes" onclick="closeModal(event, 'modal-panes')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal(event, 'modal-panes', true)">×</button>
+      <div class="modal-img-wrap">
+        <img src="img/tipos-panes.jpeg" alt="Tipos de Panes">
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-title">Nuestros Panes Artesanales</h3>
+        <p class="modal-desc">Panes de masa madre elaborados diariamente con harinas seleccionadas y fermentaciones largas.</p>
+        <ul class="modal-list">
+          <li>Pan de Masa Madre Blanco</li>
+          <li>Pan de Masa Madre Integral</li>
+          <li>Pan de Centeno</li>
+          <li>Pan de Molde Brioche</li>
+          <li>Pan Sin Gluten</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=4"></script>
 </body>
 
 </html>

@@ -80,3 +80,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+// --- Modals ---
+function openModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+  }
+}
+
+function closeModal(event, id, force = false) {
+  // If forced (via X button) or clicking exactly on the overlay background
+  if (force || event.target.id === id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+}

@@ -55,15 +55,12 @@ document.addEventListener('DOMContentLoaded', () => {
   sections.forEach(sec => navObserver.observe(sec));
 
   // --- Nav shadow on scroll ---
-  let lastScrollY = 0;
   window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    if (scrollY > 100) {
+    if (window.scrollY > 100) {
       navSticky.classList.add('scrolled');
     } else {
       navSticky.classList.remove('scrolled');
     }
-    lastScrollY = scrollY;
   }, { passive: true });
 
   // --- Smooth scroll for nav links ---
@@ -79,6 +76,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // --- Close modals with Escape key ---
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    }
+  });
 });
 
 // --- Modals ---
@@ -86,12 +93,11 @@ function openModal(id) {
   const modal = document.getElementById(id);
   if (modal) {
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    document.body.style.overflow = 'hidden';
   }
 }
 
 function closeModal(event, id, force = false) {
-  // If forced (via X button) or clicking exactly on the overlay background
   if (force || event.target.id === id) {
     const modal = document.getElementById(id);
     if (modal) {

@@ -9,11 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('load', () => {
     setTimeout(() => {
       preloader.classList.add('hidden');
-    }, 800);
+    }, 2200);
   });
   // Fallback in case load already fired
   if (document.readyState === 'complete') {
-    setTimeout(() => preloader.classList.add('hidden'), 800);
+    setTimeout(() => preloader.classList.add('hidden'), 2200);
   }
 
   // --- Scroll Reveal (Intersection Observer) ---

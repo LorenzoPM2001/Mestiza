@@ -89,16 +89,86 @@ h1, h2, h3, h4 {
   pointer-events: none;
 }
 
-.preloader-logo {
-  width: min(300px, 60vw);
-  animation: preloaderPulse 1.5s ease-in-out infinite;
-  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 40%, transparent 72%);
-  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 40%, transparent 72%);
+/* Container that holds all 3 logo parts in relative position */
+.preloader-logo-assembly {
+  position: relative;
+  width: min(260px, 55vw);
+  aspect-ratio: 3 / 3.2; /* Taller to fit steam above café+aguacate */
 }
 
-@keyframes preloaderPulse {
-  0%, 100% { opacity: 0.5; transform: scale(0.95); }
-  50% { opacity: 1; transform: scale(1); }
+/* All parts are absolutely positioned within the assembly */
+.logo-part {
+  position: absolute;
+  will-change: transform, opacity, clip-path;
+}
+
+/* CAFÉ (grano) — izquierda-abajo */
+.logo-cafe {
+  width: 42%;
+  left: 3%;
+  bottom: 0%;
+  opacity: 0;
+  transform: translateX(-50px);
+  animation: slideInCafe 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+/* AGUACATE — derecha-abajo */
+.logo-aguacate {
+  width: 38%;
+  right: 0%;
+  bottom: 0%;
+  opacity: 0;
+  transform: translateX(50px);
+  animation: slideInAguacate 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+/* HUMO — centro-arriba, se pinta de abajo a arriba */
+.logo-humo {
+  width: 28%;
+  left: 50%;
+  top: 0%;
+  transform: translateX(-50%);
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  animation: revealHumo 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+}
+
+/* --- Keyframes --- */
+@keyframes slideInCafe {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInAguacate {
+  0% {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes revealHumo {
+  0% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+  15% {
+    opacity: 1;
+    clip-path: inset(100% 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0% 0 0 0);
+  }
 }
 
 /* ============================================
@@ -402,108 +472,104 @@ h1, h2, h3, h4 {
 }
 
 /* ============================================
-   TOSTADAS — Grid de cards
+   TOSTADAS — Layout alternado (foto + info)
    ============================================ */
-.tostadas-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-.tostada-card {
-  background: var(--blanco-puro);
-  border-radius: var(--radio-md);
-  overflow: hidden;
-  border: 1px solid rgba(27, 67, 50, 0.06);
-  transition: transform var(--transicion), box-shadow var(--transicion);
-  cursor: default;
-}
-
-.tostada-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--sombra-lg);
-}
-
-.tostada-card-img {
-  aspect-ratio: 4 / 3;
-  background: linear-gradient(145deg, #e8f0ec, #f5f0e8);
+.tostadas-list {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
+  flex-direction: column;
+  gap: 3rem;
 }
 
-.tostada-card-img img {
+.tostada-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Reverse: imagen a la derecha, info a la izquierda */
+.tostada-item.reverse {
+  direction: rtl;
+}
+
+.tostada-item.reverse > * {
+  direction: ltr;
+}
+
+.tostada-img-wrap {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radio-lg);
+  overflow: hidden;
+  background: linear-gradient(145deg, #e8f0ec, #f5f0e8);
+  position: relative;
+  box-shadow: var(--sombra-md);
+}
+
+.tostada-img-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform var(--transicion);
 }
 
-.tostada-card:hover .tostada-card-img img {
+.tostada-item:hover .tostada-img-wrap img {
   transform: scale(1.05);
 }
 
-/* Placeholder icon when no image */
-.tostada-card-img .placeholder-icon {
+.tostada-img-wrap .placeholder-toast {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.75rem;
   color: var(--verde-claro);
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
-.tostada-card-img .placeholder-icon svg {
+.tostada-img-wrap .placeholder-toast svg {
   width: 48px;
   height: 48px;
 }
 
-.tostada-card-img .placeholder-icon span {
-  font-size: 0.65rem;
+.tostada-img-wrap .placeholder-toast span {
+  font-size: 0.6rem;
   letter-spacing: 2px;
   text-transform: uppercase;
   font-weight: 500;
 }
 
-.tostada-card-body {
-  padding: 1.2rem;
+.tostada-info {
+  padding: 0.5rem 0;
 }
 
-.tostada-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.tostada-card-name {
+.tostada-name {
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
   color: var(--verde-profundo);
+  margin-bottom: 0.4rem;
 }
 
-.tostada-card-price {
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  color: var(--dorado);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.tostada-card-desc {
-  font-size: 0.8rem;
-  color: var(--texto-suave);
-  line-height: 1.6;
+.tostada-name-line {
+  width: 30px;
+  height: 2px;
+  background: var(--dorado);
   margin-bottom: 0.75rem;
 }
 
-.tostada-card-tags {
+.tostada-desc {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.tostada-ingredients {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
 }
 
 .tostada-tag {
@@ -514,6 +580,13 @@ h1, h2, h3, h4 {
   border-radius: 50px;
   font-weight: 500;
   letter-spacing: 0.5px;
+}
+
+.tostada-price {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--dorado);
+  font-weight: 600;
 }
 
 /* ============================================
@@ -795,8 +868,8 @@ h1, h2, h3, h4 {
   transform: translate(0, 0);
 }
 
-/* Staggered card animations */
-.tostada-card.reveal { transition-delay: calc(var(--i, 0) * 0.08s); }
+/* Staggered tostada animations */
+.tostada-item.reveal { transition-delay: 0s; }
 
 /* ============================================
    EXTRAS (Panes y Leches)
@@ -979,8 +1052,8 @@ h1, h2, h3, h4 {
 
 /* Tablet & below */
 @media (max-width: 900px) {
-  .tostadas-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .tostada-item {
+    gap: 1.5rem;
   }
 
   .bebidas-columns {
@@ -1080,53 +1153,79 @@ h1, h2, h3, h4 {
     padding: 0 0.5rem;
   }
 
-  /* --- Tostadas: grid 2 columnas compacto --- */
-  .tostadas-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
+  /* --- Tostadas: lado a lado compacto en móvil --- */
+  .tostadas-list {
+    gap: 2rem;
   }
 
-  .tostada-card {
-    border-radius: 10px;
+  .tostada-item {
+    grid-template-columns: 2fr 3fr;
+    gap: 0.85rem;
+    align-items: start;
   }
 
-  .tostada-card-img .placeholder-icon svg {
-    width: 32px;
-    height: 32px;
+  .tostada-item.reverse {
+    grid-template-columns: 3fr 2fr;
   }
 
-  .tostada-card-img .placeholder-icon span {
-    font-size: 0.55rem;
-    letter-spacing: 1.5px;
+  .tostada-img-wrap {
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
   }
 
-  .tostada-card-body {
-    padding: 0.75rem 0.5rem;
+  .tostada-img-wrap .placeholder-toast svg {
+    width: 28px;
+    height: 28px;
   }
 
-  .tostada-card-header {
-    flex-direction: column;
-    gap: 0.15rem;
-    margin-bottom: 0.35rem;
+  .tostada-img-wrap .placeholder-toast span {
+    font-size: 0.5rem;
   }
 
-  .tostada-card-name {
-    font-size: 0.88rem;
+  .tostada-info {
+    padding: 0;
   }
 
-  .tostada-card-price {
-    font-size: 0.85rem;
+  .tostada-name {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
   }
 
-  .tostada-card-desc {
-    font-size: 0.7rem;
+  .tostada-name-line {
+    width: 22px;
+    margin-bottom: 0.4rem;
+  }
+
+  .tostada-item.reverse .tostada-name-line {
+    margin-left: auto;
+  }
+
+  .tostada-item.reverse .tostada-info {
+    text-align: right;
+  }
+
+  .tostada-item.reverse .tostada-ingredients {
+    justify-content: flex-end;
+  }
+
+  .tostada-desc {
+    font-size: 0.75rem;
     line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+
+  .tostada-ingredients {
+    gap: 0.25rem;
     margin-bottom: 0.5rem;
   }
 
   .tostada-tag {
     font-size: 0.55rem;
-    padding: 0.2rem 0.4rem;
+    padding: 0.2rem 0.45rem;
+  }
+
+  .tostada-price {
+    font-size: 1rem;
   }
 
   /* --- Desayunos: card compacta --- */
@@ -1259,9 +1358,8 @@ h1, h2, h3, h4 {
     transform: translateY(16px);
   }
 
-  .tostada-card:hover {
+  .tostada-item:hover .tostada-img-wrap img {
     transform: none;
-    box-shadow: var(--sombra-card);
   }
 }
 
@@ -1284,20 +1382,21 @@ h1, h2, h3, h4 {
     font-size: 0.8rem;
   }
 
-  .tostadas-grid {
-    gap: 0.5rem;
+  .tostadas-list {
+    gap: 1.5rem;
   }
 
-  .tostada-card-body {
-    padding: 0.6rem 0.4rem;
+  .tostada-name {
+    font-size: 0.9rem;
   }
 
-  .tostada-card-name {
-    font-size: 0.78rem;
+  .tostada-desc {
+    font-size: 0.68rem;
+    line-height: 1.4;
   }
 
-  .tostada-card-desc {
-    font-size: 0.62rem;
+  .tostada-price {
+    font-size: 0.9rem;
   }
 
   .section-title {

@@ -7,15 +7,19 @@
   <meta name="description"
     content="Mestiza Café Gourmet — Carta completa: tostadas artesanales, cafés de especialidad, desayunos clásicos y bebidas.">
   <title>Mestiza · Café Gourmet — Carta</title>
-  <link rel="stylesheet" href="styles.css?v=15">
-  <link rel="icon" type="image/png" href="img/LOGO PNG.png">
+  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="icon" type="image/png" href="img/LogoPartes/LOGO PNG MINI.png">
 </head>
 
 <body>
 
   <!-- ============ PRELOADER ============ -->
   <div class="preloader" id="preloader">
-    <img src="img/LOGO PNG.png" alt="Mestiza" class="preloader-logo">
+    <div class="preloader-logo-assembly">
+      <img src="img/LogoPartes/LOGO PNG MINICAFE.png" alt="" class="logo-part logo-cafe">
+      <img src="img/LogoPartes/LOGO PNG MINIAGUACATE.png" alt="" class="logo-part logo-aguacate">
+      <img src="img/LogoPartes/LOGO PNG MINIHUMO.png" alt="" class="logo-part logo-humo">
+    </div>
   </div>
 
   <!-- ============ AMBIENT SMOKE EFFECT ============ -->
@@ -61,252 +65,213 @@
       <p class="section-desc">Combinaciones únicas con ingredientes frescos y de temporada sobre pan artesanal.</p>
     </div>
 
-    <div class="tostadas-grid">
+    <div class="tostadas-list">
 
       <!-- Tostada 1 — Mestiza ★ (sin foto) -->
-      <div class="tostada-card reveal" style="--i:0">
-        <div class="tostada-card-img">
-          <div class="placeholder-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" />
-              <line x1="6" y1="2" x2="6" y2="4" />
-              <line x1="10" y1="2" x2="10" y2="4" />
-              <line x1="14" y1="2" x2="14" y2="4" />
-            </svg>
+      <div class="tostada-item reveal">
+        <div class="tostada-img-wrap">
+          <div class="placeholder-toast">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
             <span>Próximamente</span>
           </div>
         </div>
-        <div class="tostada-card-body">
-          <div class="tostada-card-header">
-            <h3 class="tostada-card-name">Mestiza ★</h3>
-            <span class="tostada-card-price">4,60€</span>
-          </div>
-          <p class="tostada-card-desc">AOVE, queso curado de oveja, carne mechada y orégano.</p>
-          <div class="tostada-card-tags">
+        <div class="tostada-info">
+          <h3 class="tostada-name">Mestiza ★</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">AOVE, queso curado de oveja, carne mechada y orégano.</p>
+          <div class="tostada-ingredients">
             <span class="tostada-tag">AOVE</span>
             <span class="tostada-tag">Queso Curado</span>
             <span class="tostada-tag">Carne Mechada</span>
           </div>
+          <p class="tostada-price">4,60€</p>
         </div>
       </div>
 
       <!-- Tostada 2 — Clásica Jamón (con foto) -->
-      <div class="tostada-card reveal" style="--i:1">
-        <div class="tostada-card-img">
+      <div class="tostada-item reverse reveal">
+        <div class="tostada-img-wrap">
           <img src="img/tomate-jamon.jpeg" alt="Tostada Clásica Jamón" loading="lazy">
         </div>
-        <div class="tostada-card-body">
-          <div class="tostada-card-header">
-            <h3 class="tostada-card-name">Clásica Jamón</h3>
-            <span class="tostada-card-price">3,60€</span>
-          </div>
-          <p class="tostada-card-desc">AOVE, tomate en rodajas y jamón ibérico.</p>
-          <div class="tostada-card-tags">
+        <div class="tostada-info">
+          <h3 class="tostada-name">Clásica Jamón</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">AOVE, tomate en rodajas y jamón ibérico.</p>
+          <div class="tostada-ingredients">
             <span class="tostada-tag">AOVE</span>
             <span class="tostada-tag">Tomate</span>
             <span class="tostada-tag">Jamón Ibérico</span>
           </div>
+          <p class="tostada-price">3,60€</p>
         </div>
       </div>
 
       <!-- Tostada 3 — Atún (con foto) -->
-      <div class="tostada-card reveal" style="--i:2">
-        <div class="tostada-card-img">
+      <div class="tostada-item reveal">
+        <div class="tostada-img-wrap">
           <img src="img/atun.jpeg" alt="Tostada Atún" loading="lazy">
         </div>
-        <div class="tostada-card-body">
-          <div class="tostada-card-header">
-            <h3 class="tostada-card-name">Atún</h3>
-            <span class="tostada-card-price">3,50€</span>
-          </div>
-          <p class="tostada-card-desc">Guacamole, atún en aceite de oliva, tomates cherry y orégano.</p>
-          <div class="tostada-card-tags">
+        <div class="tostada-info">
+          <h3 class="tostada-name">Atún</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">Guacamole, atún en aceite de oliva, tomates cherry y orégano.</p>
+          <div class="tostada-ingredients">
             <span class="tostada-tag">Guacamole</span>
             <span class="tostada-tag">Atún</span>
             <span class="tostada-tag">Cherry</span>
           </div>
+          <p class="tostada-price">3,50€</p>
         </div>
       </div>
 
       <!-- Tostada 4 — Jamón y Huevo (con foto) -->
-      <div class="tostada-card reveal" style="--i:3">
-        <div class="tostada-card-img">
+      <div class="tostada-item reverse reveal">
+        <div class="tostada-img-wrap">
           <img src="img/aguacate-jamon-huevo.jpeg" alt="Tostada Jamón y Huevo" loading="lazy">
         </div>
-        <div class="tostada-card-body">
-          <div class="tostada-card-header">
-            <h3 class="tostada-card-name">Jamón y Huevo</h3>
-            <span class="tostada-card-price">4,00€</span>
-          </div>
-          <p class="tostada-card-desc">Guacamole, jamón ibérico, huevo cocido y semillas de chía.</p>
-          <div class="tostada-card-tags">
+        <div class="tostada-info">
+          <h3 class="tostada-name">Jamón y Huevo</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">Guacamole, jamón ibérico, huevo cocido y semillas de chía.</p>
+          <div class="tostada-ingredients">
             <span class="tostada-tag">Guacamole</span>
             <span class="tostada-tag">Jamón</span>
             <span class="tostada-tag">Huevo</span>
           </div>
+          <p class="tostada-price">4,00€</p>
         </div>
       </div>
 
       <!-- Tostada 5 — Vegetariana (sin foto) -->
-      <div class="tostada-card reveal" style="--i:4">
-        <div class="tostada-card-img">
-          <div class="placeholder-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" />
-              <line x1="6" y1="2" x2="6" y2="4" />
-              <line x1="10" y1="2" x2="10" y2="4" />
-              <line x1="14" y1="2" x2="14" y2="4" />
-            </svg>
+      <div class="tostada-item reveal">
+        <div class="tostada-img-wrap">
+          <div class="placeholder-toast">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
             <span>Próximamente</span>
           </div>
         </div>
-        <div class="tostada-card-body">
-          <div class="tostada-card-header">
-            <h3 class="tostada-card-name">Vegetariana</h3>
-            <span class="tostada-card-price">4,10€</span>
-          </div>
-          <p class="tostada-card-desc">Guacamole, rodaja de tomate, queso fresco, huevo cocido, rúcula, AOVE y semillas de chía.</p>
-          <div class="tostada-card-tags">
+        <div class="tostada-info">
+          <h3 class="tostada-name">Vegetariana</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">Guacamole, rodaja de tomate, queso fresco, huevo cocido, rúcula, AOVE y semillas de chía.</p>
+          <div class="tostada-ingredients">
             <span class="tostada-tag">Guacamole</span>
             <span class="tostada-tag">Queso Fresco</span>
             <span class="tostada-tag">Rúcula</span>
           </div>
+          <p class="tostada-price">4,10€</p>
         </div>
       </div>
 
       <!-- Tostada 6 — Vegana (con foto) -->
-      <div class="tostada-card reveal" style="--i:5">
-        <div class="tostada-card-img">
+      <div class="tostada-item reverse reveal">
+        <div class="tostada-img-wrap">
           <img src="img/hummus.jpeg" alt="Tostada Vegana" loading="lazy">
         </div>
-        <div class="tostada-card-body">
-          <div class="tostada-card-header">
-            <h3 class="tostada-card-name">Vegana</h3>
-            <span class="tostada-card-price">3,20€</span>
-          </div>
-          <p class="tostada-card-desc">Hummus, pimentón de la Vera dulce, pipas de calabaza, tomate cherry, AOVE y toques de orégano.</p>
-          <div class="tostada-card-tags">
+        <div class="tostada-info">
+          <h3 class="tostada-name">Vegana</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">Hummus, pimentón de la Vera dulce, pipas de calabaza, tomate cherry, AOVE y toques de orégano.</p>
+          <div class="tostada-ingredients">
             <span class="tostada-tag">Hummus</span>
             <span class="tostada-tag">Pimentón</span>
             <span class="tostada-tag">Pipas</span>
           </div>
+          <p class="tostada-price">3,20€</p>
         </div>
       </div>
 
       <!-- Tostada 7 — Salmón y Philadelphia (con foto) -->
-      <div class="tostada-card reveal" style="--i:6">
-        <div class="tostada-card-img">
+      <div class="tostada-item reveal">
+        <div class="tostada-img-wrap">
           <img src="img/salmon.jpeg" alt="Tostada Salmón y Philadelphia" loading="lazy">
         </div>
-        <div class="tostada-card-body">
-          <div class="tostada-card-header">
-            <h3 class="tostada-card-name">Salmón y Philadelphia</h3>
-            <span class="tostada-card-price">4,80€</span>
-          </div>
-          <p class="tostada-card-desc">Queso philadelphia, láminas de aguacate, salmón ahumado, rúcula y semillas de chía.</p>
-          <div class="tostada-card-tags">
+        <div class="tostada-info">
+          <h3 class="tostada-name">Salmón y Philadelphia</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">Queso philadelphia, láminas de aguacate, salmón ahumado, rúcula y semillas de chía.</p>
+          <div class="tostada-ingredients">
             <span class="tostada-tag">Salmón</span>
             <span class="tostada-tag">Philadelphia</span>
             <span class="tostada-tag">Aguacate</span>
           </div>
+          <p class="tostada-price">4,80€</p>
         </div>
       </div>
 
       <!-- Tostada 8 — Pecado Rojo (sin foto) -->
-      <div class="tostada-card reveal" style="--i:7">
-        <div class="tostada-card-img">
-          <div class="placeholder-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" />
-              <line x1="6" y1="2" x2="6" y2="4" />
-              <line x1="10" y1="2" x2="10" y2="4" />
-              <line x1="14" y1="2" x2="14" y2="4" />
-            </svg>
+      <div class="tostada-item reverse reveal">
+        <div class="tostada-img-wrap">
+          <div class="placeholder-toast">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
             <span>Próximamente</span>
           </div>
         </div>
-        <div class="tostada-card-body">
-          <div class="tostada-card-header">
-            <h3 class="tostada-card-name">Pecado Rojo</h3>
-            <span class="tostada-card-price">4,30€</span>
-          </div>
-          <p class="tostada-card-desc">Mermelada de frambuesas y queso rulo de cabra.</p>
-          <div class="tostada-card-tags">
+        <div class="tostada-info">
+          <h3 class="tostada-name">Pecado Rojo</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">Mermelada de frambuesas y queso rulo de cabra.</p>
+          <div class="tostada-ingredients">
             <span class="tostada-tag">Frambuesas</span>
             <span class="tostada-tag">Queso Rulo</span>
           </div>
+          <p class="tostada-price">4,30€</p>
         </div>
       </div>
 
       <!-- Tostada 9 — Jamón Ibérico y Aguacate (con foto) -->
-      <div class="tostada-card reveal" style="--i:8">
-        <div class="tostada-card-img">
+      <div class="tostada-item reveal">
+        <div class="tostada-img-wrap">
           <img src="img/aguacate-jamon.jpeg" alt="Tostada Jamón Ibérico y Aguacate" loading="lazy">
         </div>
-        <div class="tostada-card-body">
-          <div class="tostada-card-header">
-            <h3 class="tostada-card-name">Jamón Ibérico y Aguacate</h3>
-            <span class="tostada-card-price">3,90€</span>
-          </div>
-          <p class="tostada-card-desc">Láminas de aguacate, tomate en rodajas, jamón ibérico y notas de eneldo.</p>
-          <div class="tostada-card-tags">
+        <div class="tostada-info">
+          <h3 class="tostada-name">Jamón Ibérico y Aguacate</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">Láminas de aguacate, tomate en rodajas, jamón ibérico y notas de eneldo.</p>
+          <div class="tostada-ingredients">
             <span class="tostada-tag">Aguacate</span>
             <span class="tostada-tag">Jamón Ibérico</span>
             <span class="tostada-tag">Eneldo</span>
           </div>
+          <p class="tostada-price">3,90€</p>
         </div>
       </div>
 
       <!-- Tostada 10 — Melocotón Dorado (sin foto) -->
-      <div class="tostada-card reveal" style="--i:9">
-        <div class="tostada-card-img">
-          <div class="placeholder-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" />
-              <line x1="6" y1="2" x2="6" y2="4" />
-              <line x1="10" y1="2" x2="10" y2="4" />
-              <line x1="14" y1="2" x2="14" y2="4" />
-            </svg>
+      <div class="tostada-item reverse reveal">
+        <div class="tostada-img-wrap">
+          <div class="placeholder-toast">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
             <span>Próximamente</span>
           </div>
         </div>
-        <div class="tostada-card-body">
-          <div class="tostada-card-header">
-            <h3 class="tostada-card-name">Melocotón Dorado</h3>
-            <span class="tostada-card-price">4,80€</span>
-          </div>
-          <p class="tostada-card-desc">Mermelada de melocotón, melocotón y queso rulo de cabra.</p>
-          <div class="tostada-card-tags">
+        <div class="tostada-info">
+          <h3 class="tostada-name">Melocotón Dorado</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">Mermelada de melocotón, melocotón y queso rulo de cabra.</p>
+          <div class="tostada-ingredients">
             <span class="tostada-tag">Melocotón</span>
             <span class="tostada-tag">Queso Rulo</span>
           </div>
+          <p class="tostada-price">4,80€</p>
         </div>
       </div>
 
       <!-- Tostada 11 — Bol de Yogur (con foto) -->
-      <div class="tostada-card reveal" style="--i:10">
-        <div class="tostada-card-img">
+      <div class="tostada-item reveal">
+        <div class="tostada-img-wrap">
           <img src="img/bowl.jpeg" alt="Bol de Yogur" loading="lazy">
         </div>
-        <div class="tostada-card-body">
-          <div class="tostada-card-header">
-            <h3 class="tostada-card-name">Bol de Yogur</h3>
-            <span class="tostada-card-price">—</span>
-          </div>
-          <p class="tostada-card-desc">Yogur griego, frutas de temporada, muesli y canela.</p>
-          <div class="tostada-card-tags">
+        <div class="tostada-info">
+          <h3 class="tostada-name">Bol de Yogur</h3>
+          <div class="tostada-name-line"></div>
+          <p class="tostada-desc">Yogur griego, frutas de temporada, muesli y canela.</p>
+          <div class="tostada-ingredients">
             <span class="tostada-tag">Yogur</span>
             <span class="tostada-tag">Fruta</span>
             <span class="tostada-tag">Muesli</span>
           </div>
+          <p class="tostada-price">—</p>
         </div>
       </div>
 

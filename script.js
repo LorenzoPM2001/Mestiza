@@ -86,6 +86,15 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
+
+  // --- Destacar día actual en horario ---
+  const dayIndex = new Date().getDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
+  const dayMap = [6, 0, 1, 2, 3, 4, 5]; // Lunes=0 ... Domingo=6
+  const todayPos = dayMap[dayIndex];
+  const scheduleThs = document.querySelectorAll('.footer-schedule-table th');
+  const scheduleTds = document.querySelectorAll('.footer-schedule-table td');
+  if (scheduleThs[todayPos]) scheduleThs[todayPos].classList.add('today');
+  if (scheduleTds[todayPos]) scheduleTds[todayPos].classList.add('today');
 });
 
 // --- Modals ---
